@@ -36,9 +36,9 @@
       "unpackedBytes": 11392339789
     },
     "engine": {
-      "url": "https://cabal-resurrection.online/mobile-lab/state-263-63c070723144.so",
+      "url": "https://cabal-resurrection.online/mobile-lab/state-263-7bb445a7d975.so",
       "bytes": 37945344,
-      "sha256": "63c0707231447a110b560225b0cee1e1ebac6f6730704075ea1d033767e3b397"
+      "sha256": "7bb445a7d97592c5905eb66c3fc7ce5bb689d73acc15bbe3e0daad72f7991281"
     },
     "libraries": {
       "bytes": 338060428,
@@ -70,7 +70,9 @@
     "skillNoticeBoundsUnitTests": "passed on A07: 1/18 preserved; 0/19/128 rejected",
     "equippedItemDefinitionAudit": "140 distinct captured equipment IDs present",
     "itemModelAudit": "117 explicit primary model paths present locally; 2 secondary effects added",
-    "worldRegressionAfterUpdate": "pending"
+    "worldRegressionAfterUpdate": "pending",
+    "twoWayPlayerVisibility": "PC AdminWA visible on A07 screenshot; mobile-to-PC unresolved",
+    "displayNamePrefix": "pending mapped-name trace; no database rename"
   },
-  "runtimeRevision": "2026-11-30-skill-notice-bounds-and-item-effects"
+  "runtimeRevision": "2026-11-30-name-position-entry-trace"
 }
