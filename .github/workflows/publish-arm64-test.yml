@@ -1,0 +1,39 @@
+name: Publish ARM64 testing APK
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/publish-arm64-test.yml]
+permissions:
+  contents: write
+concurrency:
+  group: arm64-test-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify signed test artifact
+        shell: python
+        run: |
+          import urllib.request, hashlib
+          from pathlib import Path
+          url='https://cabal-resurrection.online/mobile-lab/character-preview-180036-ae7612c0.apk'
+          expected='ae7612c0ca611e5f526b383a323157bf0389dbb70dde1408f627ff6a3ef363cc'
+          p=Path('Resurrection-Mobile-ARM64-v180036.apk')
+          with urllib.request.urlopen(url, timeout=120) as src, p.open('wb') as dst:
+              h=hashlib.sha256(); size=0
+              while True:
+                  b=src.read(1048576)
+                  if not b: break
+                  size+=len(b)
+                  assert size<=121061460
+                  dst.write(b); h.update(b)
+          assert size==121061460 and h.hexdigest()==expected
+          Path('SHA256SUMS.txt').write_text(expected+'  '+p.name+'\n')
+          Path('RELEASE_NOTES.md').write_text('ARM64 testing build 180036. Restores bounded equipment previews and bundles converted PC item tables. Retains war-entry fixes. Converter tests passed on A07; this build\'s live character preview is not yet verified. Native x86_64 is not included. Android requires approval to install an APK update.\n')
+      - name: Publish testing prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v0.18.36-arm64-test Resurrection-Mobile-ARM64-v180036.apk SHA256SUMS.txt RELEASE_NOTES.md --prerelease --title "Resurrection Mobile ARM64 test 180036" --notes-file RELEASE_NOTES.md
