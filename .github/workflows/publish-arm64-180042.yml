@@ -1,0 +1,42 @@
+name: Publish ARM64 test 180042
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/publish-arm64-180042.yml]
+permissions:
+  contents: write
+concurrency:
+  group: arm64-test-180042
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify release artifacts
+        shell: python
+        run: |
+          import urllib.request,hashlib
+          from pathlib import Path
+          assets=[
+            ('preview-layout-180042-75e6abef.apk','Resurrection-Mobile-ARM64-v180042.apk',121061460,'75e6abefb70b3908a2c35f6d8a93b7d43c1563d1bdcfcc44eec58e0949523b21'),
+            ('engine-preview-180042-dec9429f.so','Resurrection-arm64-engine-180042.so',37945344,'dec9429f1baf3aabecccb6dad5dd13ec65aaa2a89e5742f3753535880173d295')
+          ]
+          sums=[]
+          for remote,name,size,digest in assets:
+              with urllib.request.urlopen('https://cabal-resurrection.online/mobile-lab/'+remote,timeout=120) as src,Path(name).open('wb') as dst:
+                  h=hashlib.sha256();n=0
+                  while True:
+                      b=src.read(1048576)
+                      if not b:break
+                      n+=len(b);assert n<=size
+                      h.update(b);dst.write(b)
+              assert n==size and h.hexdigest()==digest
+              sums.append(digest+'  '+name)
+          Path('SHA256SUMS.txt').write_text('\n'.join(sums)+'\n')
+          Path('RELEASE_NOTES.md').write_text('ARM64 testing build 180042. Corrects production 263 character-selection equipment, map and honor offsets while retaining the older format. Keeps equipment slots 0-72 with bounded counts and duplicate-slot checks. Retains prior war-entry and production connection behavior. All eight live character equipment collections were converted without rejection; A07 entered the world as [ADM]Charles. Selection-screen visual verification is pending. This is not a universal APK or a claim of complete gameplay compatibility. Install the APK normally; the native engine is also supplied separately for auditing. Existing game data is reused. Android requires approval for APK installation.\n')
+      - name: Publish tester APK and native library
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v0.18.42-arm64-test Resurrection-Mobile-ARM64-v180042.apk Resurrection-arm64-engine-180042.so SHA256SUMS.txt RELEASE_NOTES.md --prerelease --title "Resurrection Mobile ARM64 test 180042" --notes-file RELEASE_NOTES.md
