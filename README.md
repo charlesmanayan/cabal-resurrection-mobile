@@ -1,30 +1,28 @@
-# CABAL RESURRECTION mobile — EP36 testing
+# Resurrection Mobile testing
 
-[Download the x86_64 test prerelease](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.17.0-lab-x86_64)
+## Current ARM64 phone test — 180042
 
-This prerelease is for compatible x86_64 Android emulators. The ARM64 phone port is in progress; a phone build has not been validated or released.
+[Download the APK](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.42-arm64-test/Resurrection-Mobile-ARM64-v180042.apk) · [All release files and checksums](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.18.42-arm64-test)
 
-## Install
+This is an **ARM64 test APK**, not a Universal APK. It uses the existing Resurrection server connection and game resources. Build 180036 was withdrawn; use 180042.
 
-1. Download `CABAL-RESURRECTION-x86_64.apk` from the release assets and install it.
-2. Open CABAL RESURRECTION. Allow approximately 20 GB of free space for initial setup. The app automatically downloads about 5.7 GB and installs about 11.4 GB of game files.
-3. Interrupted downloads resume when reopened. Files and the game library are checked with SHA-256 before Play is enabled.
-4. Use the privately provided EP36 lab account for EpMobile01. The current bridge accepts the dedicated moblab-prefixed account. Use one test session at a time.
+1. Install the APK normally, keeping your existing app data.
+2. Open the launcher. It checks for updates and automatically downloads a newer APK when published. Android requires you to approve installation.
+3. Game resources resume and verify through the launcher. Existing data is reused when unchanged.
+4. Log in with your own Resurrection account. Do not post passwords, PINs, or account secrets in issues.
 
-Credentials, PINs and signing keys are never included in this repository. Future APK updates use Android's normal installation approval. Library updates reuse installed game data when its checksum is unchanged.
+The release also includes the matching [native ARM64 engine](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.42-arm64-test/Resurrection-arm64-engine-180042.so) and SHA256SUMS.txt. The APK installs its engine automatically; testers do not need to replace .so files manually.
 
-## Verified
+## What changed
 
-Clean installation on an Android 15 x86_64 emulator, interrupted-download recovery across APK updates, archive verification/extraction, library-only update, normal server authentication, EpMobile01 character loading, Bloody Ice world entry and touch-joystick movement. App installation and the login bridge required no root access. Software rendering (`swangle`) was used for world validation.
+Corrected production 263 character-selection offsets for equipment, map and honor. Supports the native selector's 73 equipment slots with bounded counts and duplicate-slot checks. Older character-record format support remains.
 
-The login form contains Username, Password and Login only.
+A07 installation, matched engine loading, all eight live character equipment collections, and world entry as [ADM]Charles were verified. Selection-screen visual confirmation and broader gameplay regression remain pending. Please report the build number, phone model, exact action and time when reporting a problem.
 
-## Current limits
+The versioned tester registry is [update-arm64-180042.json](update-arm64-180042.json). The installed launcher uses the live Resurrection update feed. Registry publication does not remove Android's installation approval.
 
-- ARM64 native compatibility work is ongoing. This APK contains x86_64 native code.
-- The Android Studio host-GPU renderer produced a white title screen; the software renderer displayed the world. LDPlayer itself still needs testing.
-- Some native UI text is clipped, and the native title still contains the previous branding.
-- Incoming whisper display, mail and general autoquest remain unverified or incomplete. Earlier dedicated-character tests confirmed outgoing whisper, buddy acceptance, party joining and outgoing party chat.
-- Compatibility adapters are currently validated for the dedicated lab character, not general accounts and characters.
+## Emulator work
 
-This is an experimental test client, not a complete mobile port. It targets only the EP36 test environment. Production server configuration and databases were not changed for this release.
+Native x86_64 compatibility remains a separate work in progress; it is not included in this phone release. The old v0.17.0 EP36 emulator release is historical and is not the current phone download.
+
+No signing keys, credentials or private authentication material are published in this repository.
