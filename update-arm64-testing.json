@@ -70,12 +70,13 @@
     "skillNoticeBoundsUnitTests": "passed on A07: 1/18 preserved; 0/19/128 rejected",
     "equippedItemDefinitionAudit": "140 distinct captured equipment IDs present",
     "itemModelAudit": "117 explicit primary model paths present locally; 2 secondary effects added",
-    "worldRegressionAfterUpdate": "pending",
+    "worldRegressionAfterUpdate": "A07 entered Bloody Ice and displayed nearby players; not comprehensive gameplay validation",
     "twoWayPlayerVisibility": "user confirmed character was intentionally invisible; no server visibility change",
-    "displayNamePrefix": "overhead display boundary added; live validation pending",
+    "displayNamePrefix": "verified live on A07: overhead label [ADM]Charles visible",
     "emptyGuildNoticeUnitTests": "passed on A07; real notices preserved",
     "peerBuffRecordConversion": "passed on A07: independent PC85/ARM21 walkers and shared field preservation",
-    "skillNoticeVectorBounds": "passed on A07; validates actual dynamic vector length"
+    "skillNoticeVectorBounds": "passed on A07; validates actual dynamic vector length",
+    "emptyGuildNoticeLiveCheck": "verified local empty fallback suppressed; real nonempty path preserved"
   },
   "runtimeRevision": "2026-11-30-guild-notice-head-label-peer-buffs"
 }
