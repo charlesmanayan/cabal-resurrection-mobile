@@ -1,0 +1,40 @@
+name: Publish ARM64 testing APK
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/publish-arm64-recovery37.yml]
+permissions:
+  contents: write
+concurrency:
+  group: arm64-test-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify signed test artifact
+        shell: python
+        run: |
+          import urllib.request, hashlib
+          from pathlib import Path
+          url='https://cabal-resurrection.online/mobile-lab/recovery-180037-596d77b2.apk'
+          expected='596d77b2c93ff5b2400c94fe9c3c01b3f4b412656694209c8b46e8845f793c38'
+          p=Path('Resurrection-Mobile-ARM64-v180037.apk')
+          with urllib.request.urlopen(url, timeout=120) as src, p.open('wb') as dst:
+              h=hashlib.sha256(); size=0
+              while True:
+                  b=src.read(1048576)
+                  if not b: break
+                  size+=len(b)
+                  assert size<=121061460
+                  dst.write(b); h.update(b)
+          assert size==121061460 and h.hexdigest()==expected
+          Path('SHA256SUMS.txt').write_text(expected+'  '+p.name+'\n')
+          Path('RELEASE_NOTES.md').write_text('ARM64 testing build 180037. Reverts the withdrawn preview engine to the engine live-verified entering normal and war worlds in build 180034. Disables forced item replacement. This recovery build still requires a device retest; nude preview is not fixed. Native x86_64 is not included. Android requires approval to install an APK update.\n')
+      - name: Publish testing prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release edit v0.18.36-arm64-test --title "WITHDRAWN: ARM64 test 180036" --notes "Withdrawn after reported nude preview and world-entry failure. Use recovery 180037. Root cause still under investigation."
+          gh release create v0.18.37-arm64-recovery Resurrection-Mobile-ARM64-v180037.apk SHA256SUMS.txt RELEASE_NOTES.md --prerelease --title "Resurrection Mobile ARM64 test 180037" --notes-file RELEASE_NOTES.md
