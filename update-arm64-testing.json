@@ -36,9 +36,9 @@
       "unpackedBytes": 11392339789
     },
     "engine": {
-      "url": "https://cabal-resurrection.online/mobile-lab/state-263-a13d527fc632.so",
+      "url": "https://cabal-resurrection.online/mobile-lab/state-263-63c070723144.so",
       "bytes": 37945344,
-      "sha256": "a13d527fc6321284a92b549f7b07676b91e18fda1f1a05d8b3806d9f7feb9f6a"
+      "sha256": "63c0707231447a110b560225b0cee1e1ebac6f6730704075ea1d033767e3b397"
     },
     "libraries": {
       "bytes": 338060428,
@@ -48,10 +48,10 @@
     },
     "audioPlaybackDisabled": true,
     "layoutPatch": {
-      "bytes": 14923271,
-      "sha256": "9ed48df85754ff4c75dbeafd6f0fd0c2deed76356887988279ad302b01e986cd",
-      "unpackedBytes": 91174503,
-      "url": "https://cabal-resurrection.online/mobile-lab/production-items-20261125-130843.tar.gz"
+      "url": "https://cabal-resurrection.online/mobile-lab/item-effects-49e18c4c472a.tar.gz",
+      "bytes": 14601132,
+      "sha256": "49e18c4c472a23f10133dac65e0eedf00bf36fe3678cb8b3d4a2b7ef9cfb143b",
+      "unpackedBytes": 91266722
     }
   },
   "clientConfig": {
@@ -66,7 +66,11 @@
     "releaseScope": "ARM64 testing only",
     "playerSpawnLayoutUnitTests": "passed on A07: four real batches of 3/4 players; complete record and tail preservation; malformed shape rejection",
     "assistantBuffGuardUnitTests": "passed on A07; valid descriptor preserved",
-    "playerVisibilityAndGenderLiveCheck": "pending"
+    "playerVisibilityAndGenderLiveCheck": "pending",
+    "skillNoticeBoundsUnitTests": "passed on A07: 1/18 preserved; 0/19/128 rejected",
+    "equippedItemDefinitionAudit": "140 distinct captured equipment IDs present",
+    "itemModelAudit": "117 explicit primary model paths present locally; 2 secondary effects added",
+    "worldRegressionAfterUpdate": "pending"
   },
-  "runtimeRevision": "2026-11-25-player-spawn-batches"
+  "runtimeRevision": "2026-11-30-skill-notice-bounds-and-item-effects"
 }
