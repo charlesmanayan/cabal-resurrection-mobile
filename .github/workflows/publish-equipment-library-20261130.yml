@@ -1,0 +1,38 @@
+name: Publish equipment library sync
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/publish-equipment-library-20261130.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify library archive
+        shell: python
+        run: |
+          import urllib.request,hashlib,tarfile
+          from pathlib import Path
+          p=Path('Resurrection-Equipment-Library-20261130.tar.gz')
+          digest='0a6f5937d21ba27c51c2a922a1e0daba464526a62876c2d641a4632b4114baf0'
+          with urllib.request.urlopen('https://cabal-resurrection.online/mobile-lab/equipment-sync-0a6f5937d21b.tar.gz',timeout=120) as src,p.open('wb') as dst:
+              h=hashlib.sha256();size=0
+              while True:
+                  b=src.read(1048576)
+                  if not b:break
+                  size+=len(b);assert size<=54933625
+                  h.update(b);dst.write(b)
+          assert size==54933625 and h.hexdigest()==digest
+          with tarfile.open(p,'r:gz') as t:
+              members=t.getmembers()
+              assert len(members)==1060
+              assert all(x.isfile() and not x.name.startswith('/') and '..' not in Path(x.name).parts for x in members)
+              assert sum(x.size for x in members)==187384282
+          Path('EQUIPMENT-LIBRARY-SHA256SUMS.txt').write_text(digest+'  '+p.name+'\n')
+          Path('EQUIPMENT-LIBRARY-NOTES.md').write_text('Cumulative ARM64 resource patch for build180042. Converted current PC item tables retain ARM465 layout; two item2 records updated. Adds the PC male/female Black wing models. All1057 other existing entries unchanged. Original mobile character ECH containers preserved. Prior library patch backed up. Archive integrity and table round-trip verified; live Black wing visual regression pending. Launcher installs resources automatically on reopen; no new APK installation required.\n')
+      - name: Attach library to ARM64 tester release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload v0.18.42-arm64-test Resurrection-Equipment-Library-20261130.tar.gz EQUIPMENT-LIBRARY-SHA256SUMS.txt EQUIPMENT-LIBRARY-NOTES.md
