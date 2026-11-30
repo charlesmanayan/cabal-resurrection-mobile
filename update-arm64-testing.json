@@ -36,9 +36,9 @@
       "unpackedBytes": 11392339789
     },
     "engine": {
-      "url": "https://cabal-resurrection.online/mobile-lab/state-263-7bb445a7d975.so",
+      "url": "https://cabal-resurrection.online/mobile-lab/state-263-8c07deb67b51.so",
       "bytes": 37945344,
-      "sha256": "7bb445a7d97592c5905eb66c3fc7ce5bb689d73acc15bbe3e0daad72f7991281"
+      "sha256": "8c07deb67b518a71bb3db0750db99d6d427f2c0af0f2aa182a7b8e6f41632633"
     },
     "libraries": {
       "bytes": 338060428,
@@ -72,7 +72,7 @@
     "itemModelAudit": "117 explicit primary model paths present locally; 2 secondary effects added",
     "worldRegressionAfterUpdate": "pending",
     "twoWayPlayerVisibility": "PC AdminWA visible on A07 screenshot; mobile-to-PC unresolved",
-    "displayNamePrefix": "pending mapped-name trace; no database rename"
+    "displayNamePrefix": "display-only bracket escape passed native A07 test; live label coverage pending"
   },
-  "runtimeRevision": "2026-11-30-name-position-entry-trace"
+  "runtimeRevision": "2026-11-30-literal-character-name-display"
 }
