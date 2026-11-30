@@ -1,0 +1,75 @@
+{
+  "status": "ready",
+  "versionCode": 180042,
+  "versionName": "0.18.42-arm64-test",
+  "apk": {
+    "url": "https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.42-arm64-test/Resurrection-Mobile-ARM64-v180042.apk",
+    "bytes": 121061460,
+    "sha256": "75e6abefb70b3908a2c35f6d8a93b7d43c1563d1bdcfcc44eec58e0949523b21"
+  },
+  "x86_64": {
+    "data": {
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-game-libraries-v2.tar.gz",
+      "bytes": 5706587559,
+      "sha256": "1baf446ea5a7c71e33776d8913a0d6a938fe388cd60f90cdf7298f9c012c9214",
+      "unpackedBytes": 11392339789
+    },
+    "engine": {
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-production-263-engine.so",
+      "bytes": 42790912,
+      "sha256": "e35bc1d1758c94b4b60500704761b78e24adcaba7a6d9d7c653bcce33f63b9f3"
+    }
+  },
+  "validationOnly": true,
+  "phoneVerified": true,
+  "translatedArmVerified": false,
+  "worldEntryVerified": true,
+  "touchMovementVerified": true,
+  "allEp36AccountsEnabled": true,
+  "automaticApkDownload": true,
+  "automaticInstallerLaunch": false,
+  "arm64-v8a": {
+    "data": {
+      "url": "http://13.140.249.12/mobile-lab/runtime-v16-public.tar.gz",
+      "bytes": 5706587559,
+      "sha256": "1baf446ea5a7c71e33776d8913a0d6a938fe388cd60f90cdf7298f9c012c9214",
+      "unpackedBytes": 11392339789
+    },
+    "engine": {
+      "url": "https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.42-arm64-test/Resurrection-arm64-engine-180042.so",
+      "bytes": 37945344,
+      "sha256": "dec9429f1baf3aabecccb6dad5dd13ec65aaa2a89e5742f3753535880173d295"
+    },
+    "libraries": {
+      "bytes": 338060428,
+      "sha256": "8fe55b70efc46977f6f25e89b316846affc20f33713a602d71b3f61f055491fb",
+      "unpackedBytes": 415337378,
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-game-libraries-v2.tar.gz"
+    },
+    "audioPlaybackDisabled": true,
+    "layoutPatch": {
+      "url": "https://cabal-resurrection.online/mobile-lab/restore-entry-b7981c4c3804.tar.gz",
+      "bytes": 58940145,
+      "sha256": "b7981c4c38045839e4ca240ce75c2bd9284d87c5ea9774bd39f02e047deab513",
+      "unpackedBytes": 186028110
+    }
+  },
+  "clientConfig": {
+    "url": "https://cabal-resurrection.online/mobile-lab/language.enc",
+    "bytes": 181,
+    "sha256": "8e0979feda238010901a5487b8dab3c7031874016ca1191f1b67f686f8d372a0"
+  },
+  "combatDiagnosticOnly": true,
+  "validation": {
+    "wingSafetyUnitTests": "passed on A07",
+    "multiplayerWorldRegression": "pending",
+    "releaseScope": "ARM64 testing only",
+    "characterPreview180036": "Withdrawn after user reports nude preview and world-entry failure; investigating",
+    "previewMapping180042": "A07 live all eight collections retained:15,37,37,36,40,20,29,12 equipment records; zero rejected",
+    "worldEntry180042": "A07 live [ADM]Charles world8, equipped rendering observed",
+    "selectionAppearance180042": "Visual confirmation pending; converter uses directly captured263 offsets",
+    "nativeABI": "ARM64 only; x86_64 not included in this test APK"
+  },
+  "runtimeRevision": "2026-11-30-production263-character-preview-180042"
+}
+
