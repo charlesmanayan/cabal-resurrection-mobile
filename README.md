@@ -1,24 +1,17 @@
 # Resurrection Mobile testing
 
-## Current ARM64 phone test — 180050
+## Current ARM64 phone test — 180052
 
-[Download the APK](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.50-arm64-test/Resurrection-Mobile-ARM64-v180050.apk) · [Release files and checksums](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.18.50-arm64-test)
+[Download APK](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.52-arm64-test/Resurrection-Mobile-ARM64-v180052.apk) · [Release and checksums](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.18.52-arm64-test) · [Data audit report](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.52-arm64-test/DATA_SYNC_REPORT.md)
 
-This ARM64 test release corrects Metro costumes and Master's Dragonium armor appearances. Both were confirmed against the PC client by the tester on a Samsung A07. It preserves the existing Resurrection server connection, authentication and controls.
+Install over the current application, preserving app data. The launcher checks the live Resurrection feed, downloads newer APK updates and verifies resource patches. Android requires approval for APK installation. Existing base data is reused.
 
-1. Install the APK over the existing application, keeping app data.
-2. Open the launcher. It checks the live Resurrection feed and downloads newer APK updates automatically; Android requires installation approval.
-3. The launcher downloads and verifies the cumulative appearance library when its hash changes. Existing base game data is reused.
-4. Log in with your own account. Do not post passwords or PINs.
+This release merges compatible PC display messages, fixes malformed XML and preserves mobile IDs, format arguments and controls. Quest dialogue is matched by stable UID. The small cumulative config patch contains26 files; originals are backed up before replacement. All26 hashes and authentication/character selection/Forgotten Ruin world entry were verified on Samsung A07.
 
-The release includes the small Meister/collection configuration archive and checksums. The unchanged native engine and appearance-library archive remain available in [release180049](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.18.49-arm64-test). The launcher installs these automatically; do not manually rename native libraries or copy PC ENC files over mobile ones.
+The existing Metro and Master's Dragonium armor fixes remain. Meister option values and collection-message updates remain included. Native engine/server connections are unchanged.
 
-## Verification and limits
+**All PC/mobile data is not yet equivalent.** The audit covers63,308 PC and47,429 mobile files. Binary gameplay tables, model formats and some bindings need dedicated adapters. Dragon Orb portal interaction and a dungeon-exit effect-cleanup crash are under investigation; this release does not claim to fix those.
 
-The appearance update adapts190 costume-frame references and ports the matching PC geometry while preserving mobile skeletons and animations. Eight final resource hashes, world entry and the two reported appearance corrections were verified on A07 using the same engine and resource versions in builds47/48. Build50 retains the normal online updater around those verified resources.
+ARM64-only testing release. Native x86_64/emulator support remains separate work; full gameplay compatibility is not claimed. The unchanged native engine and shared appearance archive remain in [release180049](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.18.49-arm64-test).
 
-This is **ARM64-only**. Native x86_64/emulator support remains a separate work in progress. Broader gameplay and every cosmetic have not been revalidated. Meister now mirrors95 option values and3 boost rates from the active server files. The supplied PC collection messages are merged while retaining mobile-only categories/labels. These XML/source checks passed; the new configuration UI remains pending on-device verification.
-
-[Versioned registry](update-arm64-180050.json). The installed launcher uses the live Resurrection feed. Please report build number, device, action and time with issues.
-
-No signing keys or account credentials are published.
+[Versioned registry](update-arm64-180052.json). Report build, device, action and time. Never post passwords, PINs or signing credentials.
