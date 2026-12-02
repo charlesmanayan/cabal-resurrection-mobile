@@ -1,0 +1,42 @@
+name: Publish ARM64 config sync test 180050
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/publish-arm64-180050.yml]
+permissions:
+  contents: write
+concurrency:
+  group: arm64-test-180050
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify APK and configuration patch
+        shell: python
+        run: |
+          import urllib.request,hashlib
+          from pathlib import Path
+          assets=[
+            ('config-180050-04b1ad99.apk','Resurrection-Mobile-ARM64-v180050.apk',121065556,'04b1ad994b6096ec03e70e2bcdd1247e23cd50e9e548c327a8c48a5810835cc5'),
+            ('meister-collection-580050a91c5f.tar.gz','Resurrection-Meister-Collection-20261202.tar.gz',93530,'580050a91c5ffa7f29d572161ee5cc3f2ec4be9cc0bf67667b9321d7c85405bb')
+          ]
+          sums=[]
+          for remote,name,size,digest in assets:
+              with urllib.request.urlopen('https://cabal-resurrection.online/mobile-lab/'+remote,timeout=120) as src,Path(name).open('wb') as dst:
+                  h=hashlib.sha256();n=0
+                  while True:
+                      b=src.read(1048576)
+                      if not b:break
+                      n+=len(b);assert n<=size
+                      h.update(b);dst.write(b)
+              assert n==size and h.hexdigest()==digest
+              sums.append(digest+'  '+name)
+          Path('SHA256SUMS.txt').write_text('\n'.join(sums)+'\n')
+          Path('RELEASE_NOTES.md').write_text("ARM64 test180050 synchronizes Meister option display and collection messages. Meister now matches the identical current Server1/Server2 Meister.scp:95 force values and3 boost rates corrected. Provided PC Collection_msg.dec messages are overlaid into mobile data:1927 entries updated,355 nodes added; mobile-only labels/categories retained. Local source originals and installed resources are backed up before replacement. A separate93,530-byte configuration patch avoids downloading the175MB appearance library again when already installed. Metro and Master Dragonium armor fixes from49 remain unchanged and user-verified on A07. Native engine, server endpoints and controls remain unchanged. XML/source/compression checks passed; config UI verification is pending. This is an ARM64 tester release, not universal/full-game compatibility.\n")
+      - name: Publish ARM64 config update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v0.18.50-arm64-test Resurrection-Mobile-ARM64-v180050.apk Resurrection-Meister-Collection-20261202.tar.gz SHA256SUMS.txt RELEASE_NOTES.md --prerelease --title "Resurrection Mobile ARM64 test 180050" --notes-file RELEASE_NOTES.md
