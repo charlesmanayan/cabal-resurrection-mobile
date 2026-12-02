@@ -1,0 +1,43 @@
+name: Publish ARM64 appearance test 180049
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/publish-arm64-180049.yml]
+permissions:
+  contents: write
+concurrency:
+  group: arm64-test-180049
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify release artifacts
+        shell: python
+        run: |
+          import urllib.request,hashlib
+          from pathlib import Path
+          assets=[
+            ('appearance-180049-bb280f31.apk','Resurrection-Mobile-ARM64-v180049.apk',121061460,'bb280f317d673ef451d66b710417b3deaff6bed1eb72e7ffc6d502f1e8b618e0'),
+            ('engine-appearance-180049-279a3c4f.so','Resurrection-arm64-engine-180049.so',37945344,'279a3c4f7185fad4cdf5789b5422cd701583a7f4c5ae7eba517ea8262ad7f4b7'),
+            ('appearance-library-c15bfc21bdbb.tar.gz','Resurrection-Appearance-Library-20261202.tar.gz',175128483,'c15bfc21bdbb57b6b057abf3ec435170c64c04c3069d0cf391877413d778e718')
+          ]
+          sums=[]
+          for remote,name,size,digest in assets:
+              with urllib.request.urlopen('https://cabal-resurrection.online/mobile-lab/'+remote,timeout=120) as src,Path(name).open('wb') as dst:
+                  h=hashlib.sha256();n=0
+                  while True:
+                      b=src.read(1048576)
+                      if not b:break
+                      n+=len(b);assert n<=size
+                      h.update(b);dst.write(b)
+              assert n==size and h.hexdigest()==digest
+              sums.append(digest+'  '+name)
+          Path('SHA256SUMS.txt').write_text('\n'.join(sums)+'\n')
+          Path('RELEASE_NOTES.md').write_text("ARM64 testing release180049 restores the normal online updater and distributes the appearance library verified on the Samsung A07. Metro and Master's Dragonium armor now match the working PC client, confirmed by the user. Converts190 costume frame references to the ARM renderer's numbering and imports the matching PC meshes while preserving mobile skeletons/animations. Existing login, server endpoints, game data and controls are retained. Backups of the eight affected resources are kept before replacement. World entry and eight resource hashes were verified on A07 with the same engine/resource versions in builds47/48. The final49 launcher retains the normal signed update flow. This is ARM64-only; emulator and complete gameplay compatibility are not claimed. Existing users download the APK update and175MB cumulative resource patch, not the multi-gigabyte base data again. Android asks for APK installation approval.\n")
+      - name: Publish tester APK and appearance library
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v0.18.49-arm64-test Resurrection-Mobile-ARM64-v180049.apk Resurrection-arm64-engine-180049.so Resurrection-Appearance-Library-20261202.tar.gz SHA256SUMS.txt RELEASE_NOTES.md --prerelease --title "Resurrection Mobile ARM64 test 180049" --notes-file RELEASE_NOTES.md
