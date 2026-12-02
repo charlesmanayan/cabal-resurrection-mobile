@@ -1,0 +1,88 @@
+{
+  "status": "ready",
+  "versionCode": 180050,
+  "versionName": "0.18.50-arm64-test",
+  "apk": {
+    "url": "https://cabal-resurrection.online/mobile-lab/config-180050-04b1ad99.apk",
+    "bytes": 121065556,
+    "sha256": "04b1ad994b6096ec03e70e2bcdd1247e23cd50e9e548c327a8c48a5810835cc5"
+  },
+  "x86_64": {
+    "data": {
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-game-libraries-v2.tar.gz",
+      "bytes": 5706587559,
+      "sha256": "1baf446ea5a7c71e33776d8913a0d6a938fe388cd60f90cdf7298f9c012c9214",
+      "unpackedBytes": 11392339789
+    },
+    "engine": {
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-production-263-engine.so",
+      "bytes": 42790912,
+      "sha256": "e35bc1d1758c94b4b60500704761b78e24adcaba7a6d9d7c653bcce33f63b9f3"
+    }
+  },
+  "validationOnly": true,
+  "phoneVerified": false,
+  "translatedArmVerified": false,
+  "worldEntryVerified": true,
+  "touchMovementVerified": true,
+  "allEp36AccountsEnabled": true,
+  "automaticApkDownload": true,
+  "automaticInstallerLaunch": false,
+  "arm64-v8a": {
+    "data": {
+      "url": "http://13.140.249.12/mobile-lab/runtime-v16-public.tar.gz",
+      "bytes": 5706587559,
+      "sha256": "1baf446ea5a7c71e33776d8913a0d6a938fe388cd60f90cdf7298f9c012c9214",
+      "unpackedBytes": 11392339789
+    },
+    "engine": {
+      "url": "https://cabal-resurrection.online/mobile-lab/engine-appearance-180049-279a3c4f.so",
+      "bytes": 37945344,
+      "sha256": "279a3c4f7185fad4cdf5789b5422cd701583a7f4c5ae7eba517ea8262ad7f4b7"
+    },
+    "libraries": {
+      "bytes": 338060428,
+      "sha256": "8fe55b70efc46977f6f25e89b316846affc20f33713a602d71b3f61f055491fb",
+      "unpackedBytes": 415337378,
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-game-libraries-v2.tar.gz"
+    },
+    "audioPlaybackDisabled": true,
+    "layoutPatch": {
+      "bytes": 175128483,
+      "sha256": "c15bfc21bdbb57b6b057abf3ec435170c64c04c3069d0cf391877413d778e718",
+      "unpackedBytes": 449750519,
+      "url": "https://cabal-resurrection.online/mobile-lab/appearance-library-c15bfc21bdbb.tar.gz"
+    },
+    "configPatch": {
+      "bytes": 93530,
+      "sha256": "580050a91c5ffa7f29d572161ee5cc3f2ec4be9cc0bf67667b9321d7c85405bb",
+      "unpackedBytes": 94965,
+      "url": "https://cabal-resurrection.online/mobile-lab/meister-collection-580050a91c5f.tar.gz"
+    }
+  },
+  "clientConfig": {
+    "url": "https://cabal-resurrection.online/mobile-lab/language.enc",
+    "bytes": 181,
+    "sha256": "8e0979feda238010901a5487b8dab3c7031874016ca1191f1b67f686f8d372a0"
+  },
+  "combatDiagnosticOnly": true,
+  "validation": {
+    "wingSafetyUnitTests": "passed on A07",
+    "multiplayerWorldRegression": "pending",
+    "releaseScope": "ARM64 testing only",
+    "characterPreview180036": "Withdrawn after user reports nude preview and world-entry failure; investigating",
+    "previewMapping180042": "A07 live all eight collections retained:15,37,37,36,40,20,29,12 equipment records; zero rejected",
+    "worldEntry180042": "A07 live [ADM]Charles world8, equipped rendering observed",
+    "selectionAppearance180042": "Visual confirmation pending; converter uses directly captured263 offsets",
+    "nativeABI": "ARM64 only; x86_64 not included in this test APK",
+    "equipmentLibrarySync": "Two current PC item2 records and male/female Black wing models synchronized; archive integrity, row round-trips and1057 unchanged entries verified",
+    "equipmentLibraryLiveVisual": "Metro and Master Dragonium armor passed user comparison; other cosmetics not individually reverified",
+    "downloadOriginFix": "Launcher approved Resurrection HTTPS mirrors; GitHub release assets remain available manually",
+    "appearanceLibrary": "Metro and Master Dragonium armor confirmed correct by user on A07 with identical engine/resource hashes in builds47/48",
+    "broaderGameplay": "Not revalidated by this appearance update",
+    "publicLauncher49": "Normal online updater retained; Android installation approval required",
+    "configSync50": "95 Meister force values and3 rates matched to server1/server2; supplied PC collection messages merged,1927 updated and355 nodes added; mobile-only keys retained; on-device verification pending"
+  },
+  "runtimeRevision": "2026-12-02-meister-collection-sync"
+}
+
