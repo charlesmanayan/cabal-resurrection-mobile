@@ -1,0 +1,222 @@
+{
+  "status": "ready",
+  "versionCode": 180052,
+  "versionName": "0.18.52-arm64-test",
+  "apk": {
+    "url": "https://cabal-resurrection.online/mobile-lab/data-sync-180052-5f7de354.apk",
+    "bytes": 121065556,
+    "sha256": "5f7de354b7844429fe7a6d132fd20f6af9c8312baffa05401a2f5f0bed8c8625"
+  },
+  "x86_64": {
+    "data": {
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-game-libraries-v2.tar.gz",
+      "bytes": 5706587559,
+      "sha256": "1baf446ea5a7c71e33776d8913a0d6a938fe388cd60f90cdf7298f9c012c9214",
+      "unpackedBytes": 11392339789
+    },
+    "engine": {
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-production-263-engine.so",
+      "bytes": 42790912,
+      "sha256": "e35bc1d1758c94b4b60500704761b78e24adcaba7a6d9d7c653bcce33f63b9f3"
+    }
+  },
+  "validationOnly": true,
+  "phoneVerified": true,
+  "translatedArmVerified": false,
+  "worldEntryVerified": true,
+  "touchMovementVerified": true,
+  "allEp36AccountsEnabled": true,
+  "automaticApkDownload": true,
+  "automaticInstallerLaunch": false,
+  "arm64-v8a": {
+    "data": {
+      "url": "http://13.140.249.12/mobile-lab/runtime-v16-public.tar.gz",
+      "bytes": 5706587559,
+      "sha256": "1baf446ea5a7c71e33776d8913a0d6a938fe388cd60f90cdf7298f9c012c9214",
+      "unpackedBytes": 11392339789
+    },
+    "engine": {
+      "url": "https://cabal-resurrection.online/mobile-lab/engine-appearance-180049-279a3c4f.so",
+      "bytes": 37945344,
+      "sha256": "279a3c4f7185fad4cdf5789b5422cd701583a7f4c5ae7eba517ea8262ad7f4b7"
+    },
+    "libraries": {
+      "bytes": 338060428,
+      "sha256": "8fe55b70efc46977f6f25e89b316846affc20f33713a602d71b3f61f055491fb",
+      "unpackedBytes": 415337378,
+      "url": "https://cabal-resurrection.online/mobile-lab/arm64-game-libraries-v2.tar.gz"
+    },
+    "audioPlaybackDisabled": true,
+    "layoutPatch": {
+      "bytes": 175128483,
+      "sha256": "c15bfc21bdbb57b6b057abf3ec435170c64c04c3069d0cf391877413d778e718",
+      "unpackedBytes": 449750519,
+      "url": "https://cabal-resurrection.online/mobile-lab/appearance-library-c15bfc21bdbb.tar.gz"
+    },
+    "configPatch": {
+      "bytes": 1635621,
+      "sha256": "ae9be00e1c98803b33fa06f488ab11c3e69db77c0d08127e7bd75d70caec7f3e",
+      "unpackedBytes": 1657257,
+      "entries": [
+        {
+          "path": "data/language/english/achievement_msg.enc",
+          "sha256": "1edd0ee09b6cce44e21d6f5fe85a05df4edec58236b432b9532e74ba36eb74ae",
+          "bytes": 30090
+        },
+        {
+          "path": "data/language/english/asyncpvp_msg.enc",
+          "sha256": "3eb0dbb84256e8f669d03bb3ebb52f55496ce9d06fd72bcfc39cfd77e6c905d3",
+          "bytes": 11803
+        },
+        {
+          "path": "data/language/english/awaken_auramode_msg.enc",
+          "sha256": "15b0e8e2aaa1f53b040108944cf57426ef32746bbd985c6b0d83af24a6396a8b",
+          "bytes": 651
+        },
+        {
+          "path": "data/language/english/balloon_msg.enc",
+          "sha256": "30b4730094348c4fe68f05b9fcd230206ab62e6554a42a4018f44cfa19ab5630",
+          "bytes": 5577
+        },
+        {
+          "path": "data/language/english/bossarena_msg.enc",
+          "sha256": "8b8b195ca12095b6dc3ea692e15cb08659c3da3ec402e02e63fa294699f8d072",
+          "bytes": 159
+        },
+        {
+          "path": "data/language/english/cabal_msg.enc",
+          "sha256": "4f52ce60a96d080ad6d42d149ba07614823b5a3a50cb305f459cefa4f3265b63",
+          "bytes": 624425
+        },
+        {
+          "path": "data/language/english/caz_msg.enc",
+          "sha256": "976a13706d06e6cc188af9b5a8e1a66e5c26292236a967a3d897909f3ecf4da1",
+          "bytes": 2112
+        },
+        {
+          "path": "data/language/english/collection_msg.enc",
+          "sha256": "caa6c428bfee8e936bd694fc3f7b06fd418c179dfe1780058a26c118e453ff4c",
+          "bytes": 86871
+        },
+        {
+          "path": "data/language/english/cont2_msg.enc",
+          "sha256": "cd37f07c68c319953a9b88a1b93d840afa91e3186fd3e90501f5fc7ec7c9072c",
+          "bytes": 13471
+        },
+        {
+          "path": "data/language/english/cont3_msg.enc",
+          "sha256": "6d89f5f273811381b534c01641eeb981174c46ebb5a27428090e30483eb39efc",
+          "bytes": 9312
+        },
+        {
+          "path": "data/language/english/cont_msg.enc",
+          "sha256": "21cddf74ff7708d95e5662357d6e01bf42a0b4d854cc1c060504a6644e68fa73",
+          "bytes": 16113
+        },
+        {
+          "path": "data/language/english/craft_msg.enc",
+          "sha256": "f075bcdbd3fb5958129a9b5234904cce521788a4651ece980ecf7c8a794680b0",
+          "bytes": 6357
+        },
+        {
+          "path": "data/language/english/extra_obj_msg.enc",
+          "sha256": "acffd35f330fdd370b97fc9e7cbb4d83b269b6ee44eb0c83d67eded560fc146a",
+          "bytes": 2173
+        },
+        {
+          "path": "data/language/english/fieldbossraid_msg.enc",
+          "sha256": "6ac33b62367daf238d437740a306dfd371a6d51b8cb4c010239c0084f480fcc9",
+          "bytes": 418
+        },
+        {
+          "path": "data/language/english/honor_medal_msg.enc",
+          "sha256": "912430ee954b7b95afb4dc3217a6007a751ec45e3633ee9a1e6ad661214a73df",
+          "bytes": 710
+        },
+        {
+          "path": "data/language/english/meritsystem_msg.enc",
+          "sha256": "87d2c32a0daf95f858af9ebaf52b9f7ec835ea6d7ddae434e91b7b765e7e01bc",
+          "bytes": 6376
+        },
+        {
+          "path": "data/language/english/missionfestival_msg.enc",
+          "sha256": "703228ed5ee80b250d0ef6bdc98bf6f40cd13c0b0f1fbe7dcad98d21cdbcde8b",
+          "bytes": 1690
+        },
+        {
+          "path": "data/language/english/msg.enc",
+          "sha256": "d7826963c35e1d9bb24d709a168c3d89f8618204eab60bb2bbb35c7daa802426",
+          "bytes": 106508
+        },
+        {
+          "path": "data/language/english/npcshop_msg.enc",
+          "sha256": "3072111f9af087aad64c505a56b112ac940a377b6cd7443ce80d44d4b0cdd767",
+          "bytes": 245
+        },
+        {
+          "path": "data/language/english/overloadmastery_msg.enc",
+          "sha256": "8b84a3dd3385e026c295f8598e30d10ccf33e253ad94bf5dbdba61e1d67545e2",
+          "bytes": 684
+        },
+        {
+          "path": "data/language/english/script_msg.enc",
+          "sha256": "20a39ab98f085886c084369c5ba2ab581fcc9bdd091e5732bbb1edc1b6a7ea39",
+          "bytes": 714541
+        },
+        {
+          "path": "data/language/english/seteffect_msg.enc",
+          "sha256": "35e21012957a9b8fb81ea763c82b89a575b85c7faa2c09e37548e0ab84c56056",
+          "bytes": 620
+        },
+        {
+          "path": "data/language/english/skill_enhanced_msg.enc",
+          "sha256": "39656ed01274e458a9e2a22c0c938423da9142a7921bf7df2ea94a9a266a2540",
+          "bytes": 1219
+        },
+        {
+          "path": "data/language/english/tab_msg.enc",
+          "sha256": "94da60bfe1dc8d2ecd2ff4d63b20e23b129897a7feff47a75b110397f9f02e2b",
+          "bytes": 147
+        },
+        {
+          "path": "data/language/english/tip.enc",
+          "sha256": "a9f7c3d4413dd8b0902e5cb6b563e646c34a1b25db2508e1b194660b394369b7",
+          "bytes": 6891
+        },
+        {
+          "path": "data/meister.enc",
+          "sha256": "efe61be2ced97e2ad35f15b68b4500dad22f6664aa05a1bfebbc757e9bfdd63c",
+          "bytes": 8094
+        }
+      ],
+      "url": "https://cabal-resurrection.online/mobile-lab/data-sync-ae9be00e1c98.tar.gz"
+    }
+  },
+  "clientConfig": {
+    "url": "https://cabal-resurrection.online/mobile-lab/language.enc",
+    "bytes": 181,
+    "sha256": "8e0979feda238010901a5487b8dab3c7031874016ca1191f1b67f686f8d372a0"
+  },
+  "combatDiagnosticOnly": true,
+  "validation": {
+    "wingSafetyUnitTests": "passed on A07",
+    "multiplayerWorldRegression": "pending",
+    "releaseScope": "ARM64 testing only",
+    "characterPreview180036": "Withdrawn after user reports nude preview and world-entry failure; investigating",
+    "previewMapping180042": "A07 live all eight collections retained:15,37,37,36,40,20,29,12 equipment records; zero rejected",
+    "worldEntry180042": "A07 live [ADM]Charles world8, equipped rendering observed",
+    "selectionAppearance180042": "Visual confirmation pending; converter uses directly captured263 offsets",
+    "nativeABI": "ARM64 only; x86_64 not included in this test APK",
+    "equipmentLibrarySync": "Two current PC item2 records and male/female Black wing models synchronized; archive integrity, row round-trips and1057 unchanged entries verified",
+    "equipmentLibraryLiveVisual": "Metro and Master Dragonium armor passed user comparison; other cosmetics not individually reverified",
+    "downloadOriginFix": "Launcher approved Resurrection HTTPS mirrors; GitHub release assets remain available manually",
+    "appearanceLibrary": "Metro and Master Dragonium armor confirmed correct by user on A07 with identical engine/resource hashes in builds47/48",
+    "broaderGameplay": "Not revalidated by this appearance update",
+    "publicLauncher49": "Normal online updater retained; Android installation approval required",
+    "configSync50": "95 Meister force values and3 rates matched active server1/server2; supplied collection messages merged; A07 installed50, all10 resource hashes verified, world entry passed, Collection screen renders supplied messages; specific Meister tooltip comparison pending",
+    "dataSync52": "63308 PC/47429 mobile files audited; 26 config hashes verified on A07, normal authentication/character selection/world entry in Forgotten Ruin passed; compatible display-message adapters only; native gameplay/graphics differences remain",
+    "dungeonWarp": "Dragon Orb portal unresolved; latest dungeon-exit crash traced to ReleaseKeepFX during ChangeWorld; no native patch in this release"
+  },
+  "runtimeRevision": "2026-12-02-compatible-data-audit"
+}
+
