@@ -1,28 +1,24 @@
 # Resurrection Mobile testing
 
-## Current ARM64 phone test — 180042
+## Current ARM64 phone test — 180049
 
-[Download the APK](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.42-arm64-test/Resurrection-Mobile-ARM64-v180042.apk) · [All release files and checksums](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.18.42-arm64-test)
+[Download the APK](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.49-arm64-test/Resurrection-Mobile-ARM64-v180049.apk) · [Release files and checksums](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/tag/v0.18.49-arm64-test)
 
-This is an **ARM64 test APK**, not a Universal APK. It uses the existing Resurrection server connection and game resources. Build 180036 was withdrawn; use 180042.
+This ARM64 test release corrects Metro costumes and Master's Dragonium armor appearances. Both were confirmed against the PC client by the tester on a Samsung A07. It preserves the existing Resurrection server connection, authentication and controls.
 
-1. Install the APK normally, keeping your existing app data.
-2. Open the launcher. It checks for updates and automatically downloads a newer APK when published. Android requires you to approve installation.
-3. Game resources resume and verify through the launcher. Existing data is reused when unchanged.
-4. Log in with your own Resurrection account. Do not post passwords, PINs, or account secrets in issues.
+1. Install the APK over the existing application, keeping app data.
+2. Open the launcher. It checks the live Resurrection feed and downloads newer APK updates automatically; Android requires installation approval.
+3. The launcher downloads and verifies the cumulative appearance library when its hash changes. Existing base game data is reused.
+4. Log in with your own account. Do not post passwords or PINs.
 
-The release also includes the matching [native ARM64 engine](https://github.com/charlesmanayan/cabal-resurrection-mobile/releases/download/v0.18.42-arm64-test/Resurrection-arm64-engine-180042.so) and SHA256SUMS.txt. The APK installs its engine automatically; testers do not need to replace .so files manually.
+The release includes the matching native engine, appearance-library archive and SHA256SUMS.txt. The launcher installs these automatically; do not manually rename native libraries or copy PC ENC files over mobile ones.
 
-## What changed
+## Verification and limits
 
-Corrected production 263 character-selection offsets for equipment, map and honor. Supports the native selector's 73 equipment slots with bounded counts and duplicate-slot checks. Older character-record format support remains.
+The appearance update adapts190 costume-frame references and ports the matching PC geometry while preserving mobile skeletons and animations. Eight final resource hashes, world entry and the two reported appearance corrections were verified on A07 using the same engine and resource versions in builds47/48. Build49 restores the normal online updater around those verified resources.
 
-A07 installation, matched engine loading, all eight live character equipment collections, and world entry as [ADM]Charles were verified. Selection-screen visual confirmation and broader gameplay regression remain pending. Please report the build number, phone model, exact action and time when reporting a problem.
+This is **ARM64-only**. Native x86_64/emulator support remains a separate work in progress. Broader gameplay and every cosmetic have not been revalidated. Meister option synchronization is being investigated separately.
 
-The versioned tester registry is [update-arm64-180042.json](update-arm64-180042.json). The installed launcher uses the live Resurrection update feed. Registry publication does not remove Android's installation approval.
+[Versioned registry](update-arm64-180049.json). The installed launcher uses the live Resurrection feed. Please report build number, device, action and time with issues.
 
-## Emulator work
-
-Native x86_64 compatibility remains a separate work in progress; it is not included in this phone release. The old v0.17.0 EP36 emulator release is historical and is not the current phone download.
-
-No signing keys, credentials or private authentication material are published in this repository.
+No signing keys or account credentials are published.
